@@ -67,5 +67,5 @@ If data disappears because the app is opened from a different browser, URL, or m
 Main saved data file:
 
 ```text
-C:\Users\swati_prajapati\Downloads\semicolons 2026\poc_data.json
+C:\Users\....\Downloads\semicolons 2026\poc_data.json
 ```
