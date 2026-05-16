@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POC to Scale Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">PS</div>
+          <div>
+            <h1>POC Scale Manager</h1>
+            <p>Idea to delivery workflow</p>
+          </div>
+        </div>
+        <nav class="nav-tabs" aria-label="Primary">
+          <button class="nav-tab active" data-view="dashboard" type="button">Dashboard</button>
+          <button class="nav-tab" data-view="intake" type="button">Intake</button>
+          <button class="nav-tab" data-view="pipeline" type="button">Pipeline</button>
+          <button class="nav-tab" data-view="metrics" type="button">ROI/KPI</button>
+          <button class="nav-tab" data-view="handoff" type="button">Handoff</button>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="dot dot-green"></span>
+          <span>Local MVP active</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">POC - Scale Model</p>
+            <h2 id="viewTitle">Dashboard</h2>
+          </div>
+          <div class="topbar-actions">
+            <span class="save-status" id="saveStatus">Not saved yet</span>
+            <button class="secondary-action" id="saveDataButton" type="button">Save File</button>
+            <div class="export-control">
+              <label for="exportFormatSelect">Export</label>
+              <select id="exportFormatSelect">
+                <option value="json">JSON</option>
+                <option value="doc">DOC</option>
+                <option value="pdf">PDF</option>
+              </select>
+              <button class="secondary-action" id="exportDataButton" type="button">Export Data</button>
+            </div>
+            <button class="secondary-action" id="importDataButton" type="button">Import Data</button>
+            <input id="importDataInput" type="file" accept=".json,application/json" hidden />
+            <button class="secondary-action" id="seedButton" type="button">Reset Demo Data</button>
+            <button class="primary-action" data-view-shortcut="intake" type="button">New POC</button>
+          </div>
+        </header>
+
+        <section class="problem-strip">
+          <div>
+            <span class="label">Problem Statement</span>
+            <p>Many promising POCs fail to scale due to unclear success metrics, weak ownership, and poor transition to delivery teams.</p>
+          </div>
+          <div>
+            <span class="label">Solution</span>
+            <p>Use stage gates, limited pilots, ROI validation, clear ownership, and formal handoff playbooks.</p>
+          </div>
+        </section>
+
+        <section class="view active" id="dashboardView" data-view-panel="dashboard">
+          <div class="metric-grid" id="summaryCards"></div>
+
+          <div class="content-grid">
+            <section class="work-panel wide-panel" aria-labelledby="pipelineTitle">
+              <div class="panel-header">
+                <div>
+                  <h3 id="pipelineTitle">POC Portfolio</h3>
+                  <p>Track ideas from intake to scaled delivery.</p>
+                </div>
+                <div class="field-inline">
+                  <label for="dashboardSearch">Search</label>
+                  <input id="dashboardSearch" type="search" placeholder="Name, owner, value..." />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>POC</th>
+                      <th>Stage</th>
+                      <th>Owner</th>
+                      <th>ROI</th>
+                      <th>Adoption</th>
+                      <th>Decision</th>
+                    </tr>
+                  </thead>
+                  <tbody id="portfolioTable"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="work-panel" aria-labelledby="focusTitle">
+              <div class="panel-header compact">
+                <div>
+                  <h3 id="focusTitle">Scale Readiness</h3>
+                  <p>Open risks by active stage.</p>
+                </div>
+              </div>
+              <div id="riskList" class="stack-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="intakeView" data-view-panel="intake">
+          <section class="work-panel" aria-labelledby="intakeTitle">
+            <div class="panel-header">
+              <div>
+                <h3 id="intakeTitle">POC Intake Form</h3>
+                <p>Create a new POC with owner, sponsor, users, value hypothesis, and first success metric.</p>
+              </div>
+            </div>
+
+            <form id="pocForm" class="form-grid">
+              <label>
+                POC Name
+                <input name="name" required placeholder="Example: Clinic Queue Optimizer" />
+              </label>
+              <label>
+                Business Area
+                <input name="area" required placeholder="Operations, Revenue, Quality..." />
+              </label>
+              <label>
+                Business Owner
+                <input name="businessOwner" required placeholder="Owner name" />
+              </label>
+              <label>
+                Sponsor
+                <input name="sponsor" required placeholder="Sponsor name" />
+              </label>
+              <label>
+                Technology Owner
+                <input name="techOwner" required placeholder="Tech owner" />
+              </label>
+              <label>
+                Delivery Team
+                <input name="deliveryTeam" required placeholder="Team name" />
+              </label>
+              <label>
+                Target Users
+                <input name="targetUsers" required placeholder="Clinics, agents, managers..." />
+              </label>
+              <label>
+                Pilot Scope
+                <input name="pilotScope" required placeholder="1-2 clinics, one region, one workflow..." />
+              </label>
+              <label class="span-2">
+                Problem To Solve
+                <textarea name="problem" required placeholder="What workflow or business pain does this POC solve?"></textarea>
+              </label>
+              <label class="span-2">
+                Value Hypothesis
+                <textarea name="valueHypothesis" required placeholder="Expected revenue, cost saving, time saving, quality, or adoption benefit."></textarea>
+              </label>
+              <label>
+                Expected ROI
+                <input name="roi" type="number" min="0" value="0" />
+              </label>
+              <label>
+                Adoption Target %
+                <input name="adoption" type="number" min="0" max="100" value="50" />
+              </label>
+              <label>
+                Cycle Time Target Days
+                <input name="cycleDays" type="number" min="1" value="30" />
+              </label>
+              <label>
+                Initial Success Metric
+                <input name="successMetric" required placeholder="Example: reduce wait time by 20%" />
+              </label>
+              <div class="form-actions span-2">
+                <button class="primary-action" type="submit">Create POC</button>
+                <button class="secondary-action" type="reset">Clear</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <section class="view" id="pipelineView" data-view-panel="pipeline">
+          <div class="pipeline-toolbar">
+            <div class="field-inline">
+              <label for="stageFilter">Stage</label>
+              <select id="stageFilter"></select>
+            </div>
+            <div class="field-inline">
+              <label for="pipelineSearch">Search</label>
+              <input id="pipelineSearch" type="search" placeholder="Find POC" />
+            </div>
+          </div>
+          <div class="kanban" id="kanbanBoard"></div>
+        </section>
+
+        <section class="view" id="metricsView" data-view-panel="metrics">
+          <div class="split-layout">
+            <section class="work-panel" aria-labelledby="metricEditorTitle">
+              <div class="panel-header compact">
+                <div>
+                  <h3 id="metricEditorTitle">ROI/KPI Tracker</h3>
+                  <p>Update business value and readiness metrics.</p>
+                </div>
+              </div>
+              <form id="metricsForm" class="form-stack">
+                <label>
+                  Select POC
+                  <select name="pocId" id="metricPocSelect"></select>
+                </label>
+                <label>
+                  ROI Value
+                  <input name="roi" type="number" min="0" />
+                </label>
+                <label>
+                  Adoption %
+                  <input name="adoption" type="number" min="0" max="100" />
+                </label>
+                <label>
+                  User Satisfaction / 5
+                  <input name="satisfaction" type="number" min="0" max="5" step="0.1" />
+                </label>
+                <label>
+                  Time Saved Hours / Month
+                  <input name="timeSaved" type="number" min="0" />
+                </label>
+                <label>
+                  Quality Impact %
+                  <input name="qualityImpact" type="number" min="0" max="100" />
+                </label>
+                <button class="primary-action" type="submit">Save Metrics</button>
+              </form>
+            </section>
+
+            <section class="work-panel wide-panel" aria-labelledby="scorecardTitle">
+              <div class="panel-header compact">
+                <div>
+                  <h3 id="scorecardTitle">Portfolio Scorecard</h3>
+                  <p>Compare pilot evidence before scale decisions.</p>
+                </div>
+              </div>
+              <div id="scorecardList" class="scorecard-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="handoffView" data-view-panel="handoff">
+          <div class="split-layout">
+            <section class="work-panel" aria-labelledby="decisionTitle">
+              <div class="panel-header compact">
+                <div>
+                  <h3 id="decisionTitle">Decision Panel</h3>
+                  <p>Move a POC forward, improve it, stop it, or prepare handoff.</p>
+                </div>
+              </div>
+              <form id="decisionForm" class="form-stack">
+                <label>
+                  Select POC
+                  <select name="pocId" id="decisionPocSelect"></select>
+                </label>
+                <label>
+                  Stage
+                  <select name="stage" id="decisionStageSelect"></select>
+                </label>
+                <label>
+                  Decision
+                  <select name="decision">
+                    <option value="Pending">Pending</option>
+                    <option value="Go">Go</option>
+                    <option value="Improve">Improve</option>
+                    <option value="Stop">Stop</option>
+                    <option value="Scale">Scale</option>
+                  </select>
+                </label>
+                <label>
+                  Decision Notes
+                  <textarea name="decisionNotes" placeholder="Why this decision was taken and what must happen next."></textarea>
+                </label>
+                <button class="primary-action" type="submit">Save Decision</button>
+              </form>
+            </section>
+
+            <section class="work-panel wide-panel" aria-labelledby="handoffTitle">
+              <div class="panel-header">
+                <div>
+                  <h3 id="handoffTitle">Handoff Playbook</h3>
+                  <p>Generated delivery handoff based on intake, pilot, ownership, metrics, and decision notes.</p>
+                </div>
+                <div class="field-inline">
+                  <label for="handoffPocSelect">POC</label>
+                  <select id="handoffPocSelect"></select>
+                </div>
+              </div>
+              <textarea id="handoffOutput" class="playbook-output" readonly></textarea>
+              <div class="form-actions">
+                <button class="secondary-action" id="copyPlaybookButton" type="button">Copy Playbook</button>
+                <button class="secondary-action" id="exportPocButton" type="button">Export POC JSON</button>
+                <button class="primary-action" id="exportPlaybookButton" type="button">Export Text</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
